@@ -636,6 +636,19 @@
     document.querySelectorAll(".tabs button").forEach(btn => {
       btn.addEventListener("click", () => switchTab(btn.dataset.tab));
     });
+    // Project List "Details" links: open the project in the Project Details tab.
+    // Ctrl/Cmd/middle-click still opens it in a new browser tab via the href.
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest && e.target.closest("a.detail-link");
+      if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button !== 0) return;
+      e.preventDefault();
+      const name = a.dataset.project || "";
+      const inp = document.getElementById("details-search");
+      if (inp) inp.value = name;
+      showProjectDetail(name);
+      switchTab("details");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
     function resetToDefaultView() {
       switchTab("overview");
       const clearBtn = document.getElementById("filter-clear");
@@ -1682,7 +1695,7 @@
         const fin = num(r["Final Cost"]);
         const pct = (fid && fin && fid > 0) ? ((fin - fid) / fid * 100) : null;
         return [
-          projLabel(r), r["Type"] || "", r["Sub Type"] || "",
+          projLabel(r), r["Project Name"] || "", r["Type"] || "", r["Sub Type"] || "",
           r["Country"] || "", r["Actual ISD Year"] || "",
           fid != null ? fid.toFixed(2) : "", fin != null ? fin.toFixed(2) : "",
           pct != null ? pct.toFixed(1) : "", r["Source"] || ""
@@ -1691,6 +1704,13 @@
       const cfg = {
         columns: [
           { name: "Project", width: "300px" },
+          { name: "Details", width: "80px", sort: false,
+            formatter: (cell) => {
+              if (!cell) return "";
+              const safe = String(cell).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+              return gridjs.html('<a class="detail-link" href="?project=' + encodeURIComponent(cell) +
+                '&tab=details" data-project="' + safe + '">view</a>');
+            } },
           { name: "Type", width: "110px" },
           { name: "Sub Type", width: "140px" },
           { name: "Country", width: "90px" },
