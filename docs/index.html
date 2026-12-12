@@ -653,6 +653,8 @@
       switchTab("overview");
       const clearBtn = document.getElementById("filter-clear");
       if (clearBtn) clearBtn.click();
+      applyDefaultYearRange();
+      applyFilters();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
     document.getElementById("home-reset-btn").addEventListener("click", (e) => {
@@ -679,6 +681,18 @@
     const DATA_REFRESH_DATE = "Dec 10, 2026";  // authoritative — update on each data publish to the date the Google Sheet data was published
     let allRows = [];
     const filters = { Country: [], Type: [], SubType: [], YearRange: null, CostRange: null };
+    // Default view: projects completed (Actual ISD Year) 2016-2026. Users can widen the
+    // Completion year slider or press "Clear all" to see older projects.
+    const DEFAULT_YEAR_RANGE = [2016, 2026];
+    function applyDefaultYearRange() {
+      if (!yearBounds) return;
+      const lo = Math.max(DEFAULT_YEAR_RANGE[0], yearBounds[0]);
+      const hi = Math.min(DEFAULT_YEAR_RANGE[1], yearBounds[1]);
+      if (lo > hi || (lo === yearBounds[0] && hi === yearBounds[1])) { filters.YearRange = null; return; }
+      filters.YearRange = [lo, hi];
+      const el = document.getElementById("slider-year");
+      if (el && el.noUiSlider) el.noUiSlider.set([lo, hi]);
+    }
     let yearBounds = null;  // [min, max] of Actual ISD Year in data
     let costBounds = null;  // [min, max] of Final Cost in data
     const typeToSubtypes = {};  // { "Generation": Set<"Wind", "Hydro Generation", ...>, ... }
@@ -777,6 +791,7 @@
           + "  ·  " + allRows.length + " projects";
 
         populateFilters(allRows);
+        applyDefaultYearRange();
         // URL params: ?project=Name&tab=details&type=...&subtype=...&country=...
         //             &year=2015-2024&cost=1-10
         const urlParams = new URLSearchParams(window.location.search);
@@ -1026,7 +1041,12 @@
         if (isNaN(lo) || isNaN(hi) || lo > hi) { console.warn('Ignoring malformed "' + paramName + '" in URL: ' + raw); return; }
         lo = Math.max(lo, bounds[0]); hi = Math.min(hi, bounds[1]);
         if (lo > hi) return;
-        if (lo === bounds[0] && hi === bounds[1]) return;   // full range = no filter
+        if (lo === bounds[0] && hi === bounds[1]) {          // full range = no filter
+          filters[filterKey] = null;
+          var elFull = document.getElementById(sliderId);
+          if (elFull && elFull.noUiSlider) elFull.noUiSlider.set(bounds);
+          return;
+        }
         filters[filterKey] = [lo, hi];
         applied = true;
         var el = document.getElementById(sliderId);
