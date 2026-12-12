@@ -193,10 +193,9 @@
   .glossary-table { width: 100%; border-collapse: collapse; font-size: 13px; }
   .glossary-table th { text-align: left; font-weight: 600; padding: 8px 10px; border-bottom: 2px solid var(--border); background: #f7f8fa; }
   .glossary-table td { padding: 8px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
-  .glossary-table td.g-col { color: var(--muted); white-space: nowrap; width: 1%; }
+  .glossary-table tr.g-group td { background: #eef2f7; color: var(--accent); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; padding: 10px 10px 6px; border-bottom: 1px solid var(--border); }
   .glossary-table td.g-field { font-weight: 600; min-width: 170px; }
   .glossary-table td.g-format { min-width: 160px; }
-  .glossary-table tr.g-derived td.g-col { font-style: italic; }
   .about-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 22px; }
   .about-card h2 { margin: 0 0 12px 0; font-size: 18px; font-weight: 600; }
   .about-card h3 { margin: 18px 0 8px 0; font-size: 14px; font-weight: 600; }
@@ -668,18 +667,24 @@
         .then(text => {
           const rows = Papa.parse(text, { header: true, skipEmptyLines: true }).data
             .filter(r => (r["Field"] || "").trim());
-          let html = '<table class="glossary-table"><thead><tr><th>Sheet column</th><th>Field</th><th>Definition</th>' +
+          // Group order; any group not listed here follows in order of first appearance.
+          const ORDER = ["Project identification", "Scope and size", "Approval (FID)", "Delivery and outturn",
+                         "Performance measures", "Cost normalization", "Data quality and sources"];
+          const groups = {};
+          rows.forEach(r => { const g = (r["Group"] || "Other").trim() || "Other"; (groups[g] = groups[g] || []).push(r); });
+          const names = ORDER.filter(g => groups[g]).concat(Object.keys(groups).filter(g => ORDER.indexOf(g) < 0));
+          let html = '<table class="glossary-table"><thead><tr><th>Field</th><th>Definition</th>' +
                      '<th>Format / allowed values</th><th>Entered or calculated</th></tr></thead><tbody>';
-          rows.forEach(r => {
-            const col = (r["Column"] || "").trim();
-            const derived = col.toLowerCase().indexOf("derived") === 0;
-            const how = (r["Entered or calculated"] || "").replace(/\s*\(formula[^)]*\)/i, "");
-            html += '<tr' + (derived ? ' class="g-derived"' : '') + '>' +
-                    '<td class="g-col">' + esc(col) + '</td>' +
-                    '<td class="g-field">' + esc(r["Field"]) + '</td>' +
-                    '<td>' + esc(r["Definition"]) + '</td>' +
-                    '<td class="g-format">' + esc(r["Format / allowed values"]) + '</td>' +
-                    '<td>' + esc(how) + '</td></tr>';
+          names.forEach(g => {
+            html += '<tr class="g-group"><td colspan="4">' + esc(g) + '</td></tr>';
+            groups[g].forEach(r => {
+              const how = (r["Entered or calculated"] || "").replace(/\s*\(formula[^)]*\)/i, "");
+              html += '<tr>' +
+                      '<td class="g-field">' + esc(r["Field"]) + '</td>' +
+                      '<td>' + esc(r["Definition"]) + '</td>' +
+                      '<td class="g-format">' + esc(r["Format / allowed values"]) + '</td>' +
+                      '<td>' + esc(how) + '</td></tr>';
+            });
           });
           box.innerHTML = html + '</tbody></table>';
         })

@@ -1,38 +1,38 @@
-Column,Field,Definition,Format / allowed values,Entered or calculated,Used on dashboard
-A,No.,Permanent project ID. Never reused or renumbered (No. 53 is reserved for SunZia).,Whole number,Entered,"Yes – shown as ""No. n · Project name"""
-B,Project Name,Project name as used by the owner. Also used as the key in Project Details links.,Text,Entered,Yes
-C,Type,Main sector of the asset.,"Generation, Transmission, Railway, Road, Manufacturing",Entered,Yes – filter and charts
-D,Sub Type,"Asset class within Type (e.g. Hydro Generation, Transmission Line, Light Rail).",Text,Entered,Yes – filter and charts
-E,Country,Country where the asset is built; drives the cost index used for normalization.,"Canada, USA, UK, United Kindom (to be merged with UK), Canada/USA",Entered,Yes – filter and charts
-F,Company,"Owner or lead developer (for joint ventures, the JV or lead partner).",Text,Entered,Yes – Project Details
-G,Capacity (MW),Installed generating or transfer capacity in megawatts.,"Number, MW",Entered,Yes – Project Details
-H,Length(km),"Route length of a line, pipeline, railway or road in kilometres.","Number, km",Entered,Yes – Project Details
-I,Unit Cost,Legacy unit cost carried over from the old master file (basis varies by project). Superseded by Normalized Unit Cost (AC).,Number,Entered (legacy),Yes – Project Details
-J,Brown Field / Green Field,"Greenfield: a new facility on undeveloped land or in a new corridor. Brownfield: work on or within an existing developed site, facility, corridor or right-of-way – refurbishments, restarts, expansions, replacements and new units at an existing plant site. Green/Brown: a material mix of both.","Green, Brown, Green/Brown",Entered,Yes – Project Details
-K,Scope Note,"Short description of what the cost covers (units, stations, included or excluded works).",Text,Entered,Yes – Project Details
-L,FID Date,"Month of the Final Investment Decision: the owner's or regulator's formal approval to build at a stated cost (e.g. board sanction, financial close, regulatory order). A documented proxy is used where no formal FID exists.",YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details
-M,FID Year,Year of the FID.,YYYY,Entered,Yes
-N,FID Cost (when Approved),"Capital cost estimate approved at FID, in billions of the row's currency, nominal unless the Note says otherwise.","Number, $B (see Currency)",Entered,Yes
-O,FID ISD (Date),Planned in-service month stated at FID.,YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details
-P,FID ISD Year,Planned in-service year stated at FID.,YYYY,Entered,Yes
-Q,Construction Start Year,Year main construction started.,YYYY,Entered,Yes – Project Details
-R,Cost Estimate when Started,"Cost estimate at construction start, where it differs from the FID cost.","Number, $B",Entered,Yes – Project Details
-S,Actual ISD,"Actual in-service month (commercial operation, full opening, or last unit in service).",YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details
-T,Actual ISD Year,Actual in-service year. For projects not yet complete this may hold a forecast – see Note.,YYYY,Entered,Yes – Completion year filter and charts
-U,Final Cost,"Final (outturn) capital cost, or the latest official forecast where no close-out is published – see Note.","Number, $B (see Currency)",Entered,Yes
-V,Data completeness,"YES when FID year, FID cost, planned ISD, actual ISD and final cost are all filled from sources; NO otherwise.","YES, NO",Entered,No
-W,Note,"Follow-up summary: data mismatches, unverified values, scope caveats and forecasts used as actuals. Entries needing action start with ""Follow-up:"". Blank = no open issue.",Text,Entered,Yes – Project Details
-X,Project Website,Owner's project page.,URL,Entered,Yes – Project Details
-Y,Source,Main source(s) for the row. Full references are in the megaprojects_sources sheet.,URL or citation text,Entered,Yes – Project List and Project Details
-Z,Final Cost - Current Year Value,Final Cost restated in base-year money: Final Cost × (country index in base year ÷ country index in Actual ISD Year).,"Number, $B local currency",Calculated (formula – do not type),No
-AA,Cost Index Used,"Construction cost index used for Z, chosen by Country: StatCan BCPI 18-10-0289-01 (Canada), BLS PPI WPUIP2300001 (USA), ONS Construction OPI (UK).",Text,Calculated (formula – do not type),No
-AB,Index Base Year,"Base year for Z, set on the Construction Index tab (cell B3).",YYYY,Calculated (formula – do not type),No
-AC,Normalized Unit Cost,"Z × 1000 ÷ Capacity (MW) for Generation, otherwise ÷ Length (km), falling back to MW.","Number, $M per MW or per km",Calculated (formula – do not type),No
-AD,Normalized Unit Cost Basis,Unit used in AC.,"$M per MW, $M per km",Calculated (formula – do not type),No
-AE,Currency,Currency of all cost fields in the row.,"CAD, USD, GBP, EUR, AUD, NZD",Entered (dropdown),No
-AF,Schedule Slip (months),"Actual ISD month minus planned (FID ISD) month. Negative = early. Filled only when both months are known; blank = unknown, not zero.","Whole number, months",Entered,No
-AG,Human Reviewed,Yes when the database maintainer has checked the row against sources by hand; No when the row rests on the research pass alone.,"Yes, No",Entered (dropdown),No
-Derived on publish,Implementation Duration,"Actual ISD Year − FID Year, in years. Added to master.csv by publish_master_csv.py, not stored in the sheet.","Number, years",Calculated at publish,Yes
-Derived on publish,ISD Variance (Actual vs FID) in Years,Actual ISD Year − FID ISD Year. Positive = late.,"Number, years",Calculated at publish,Yes
-Derived on publish,Cost Variance (Actual vs FID) %,"(Final Cost − FID Cost) ÷ FID Cost, rounded to a whole %. Positive = overrun.",Percent,Calculated at publish,Yes
-Derived on publish,Prj_#_4_Display,"""Project "" + No.",Text,Calculated at publish,Yes
+Column,Field,Definition,Format / allowed values,Entered or calculated,Used on dashboard,Group
+A,No.,Permanent project ID. Never reused or renumbered (No. 53 is reserved for SunZia).,Whole number,Entered,"Yes – shown as ""No. n · Project name""",Project identification
+B,Project Name,Project name as used by the owner. Also used as the key in Project Details links.,Text,Entered,Yes,Project identification
+C,Type,Main sector of the asset.,"Generation, Transmission, Railway, Road, Manufacturing",Entered,Yes – filter and charts,Project identification
+D,Sub Type,"Asset class within Type (e.g. Hydro Generation, Transmission Line, Light Rail).",Text,Entered,Yes – filter and charts,Project identification
+E,Country,Country where the asset is built; drives the cost index used for normalization.,"Canada, USA, UK, United Kindom (to be merged with UK), Canada/USA",Entered,Yes – filter and charts,Project identification
+F,Company,"Owner or lead developer (for joint ventures, the JV or lead partner).",Text,Entered,Yes – Project Details,Project identification
+G,Capacity (MW),Installed generating or transfer capacity in megawatts.,"Number, MW",Entered,Yes – Project Details,Scope and size
+H,Length(km),"Route length of a line, pipeline, railway or road in kilometres.","Number, km",Entered,Yes – Project Details,Scope and size
+I,Unit Cost,Legacy unit cost carried over from the old master file (basis varies by project). Superseded by Normalized Unit Cost.,Number,Entered (legacy),Yes – Project Details,Cost normalization
+J,Brown Field / Green Field,"Greenfield: a new facility on undeveloped land or in a new corridor. Brownfield: work on or within an existing developed site, facility, corridor or right-of-way – refurbishments, restarts, expansions, replacements and new units at an existing plant site. Green/Brown: a material mix of both.","Green, Brown, Green/Brown",Entered,Yes – Project Details,Scope and size
+K,Scope Note,"Short description of what the cost covers (units, stations, included or excluded works).",Text,Entered,Yes – Project Details,Scope and size
+L,FID Date,"Month of the Final Investment Decision: the owner's or regulator's formal approval to build at a stated cost (e.g. board sanction, financial close, regulatory order). A documented proxy is used where no formal FID exists.",YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details,Approval (FID)
+M,FID Year,Year of the FID.,YYYY,Entered,Yes,Approval (FID)
+N,FID Cost (when Approved),"Capital cost estimate approved at FID, in billions of the row's currency, nominal unless the Note says otherwise.","Number, $B (see Currency)",Entered,Yes,Approval (FID)
+O,FID ISD (Date),Planned in-service month stated at FID.,YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details,Approval (FID)
+P,FID ISD Year,Planned in-service year stated at FID.,YYYY,Entered,Yes,Approval (FID)
+Q,Construction Start Year,Year main construction started.,YYYY,Entered,Yes – Project Details,Delivery and outturn
+R,Cost Estimate when Started,"Cost estimate at construction start, where it differs from the FID cost.","Number, $B",Entered,Yes – Project Details,Delivery and outturn
+S,Actual ISD,"Actual in-service month (commercial operation, full opening, or last unit in service).",YYYY-MM text; blank if only the year is known,Entered,Yes – Project Details,Delivery and outturn
+T,Actual ISD Year,Actual in-service year. For projects not yet complete this may hold a forecast – see Note.,YYYY,Entered,Yes – Completion year filter and charts,Delivery and outturn
+U,Final Cost,"Final (outturn) capital cost, or the latest official forecast where no close-out is published – see Note.","Number, $B (see Currency)",Entered,Yes,Delivery and outturn
+V,Data completeness,"YES when FID year, FID cost, planned ISD, actual ISD and final cost are all filled from sources; NO otherwise.","YES, NO",Entered,No,Data quality and sources
+W,Note,"Follow-up summary: data mismatches, unverified values, scope caveats and forecasts used as actuals. Entries needing action start with ""Follow-up:"". Blank = no open issue.",Text,Entered,Yes – Project Details,Data quality and sources
+X,Project Website,Owner's project page.,URL,Entered,Yes – Project Details,Project identification
+Y,Source,Main source(s) for the row. Full references are in the megaprojects_sources sheet.,URL or citation text,Entered,Yes – Project List and Project Details,Data quality and sources
+Z,Final Cost - Current Year Value,Final Cost restated in current-year money: Final Cost × (country construction cost index in the base year ÷ the same index in the Actual ISD Year).,"Number, $B local currency",Calculated (formula – do not type),No,Cost normalization
+AA,Cost Index Used,"Construction cost index used to restate Final Cost in current-year money, chosen by Country: StatCan BCPI 18-10-0289-01 (Canada), BLS PPI WPUIP2300001 (USA), ONS Construction OPI (UK).",Text,Calculated (formula – do not type),No,Cost normalization
+AB,Index Base Year,Base year that Final Cost is restated to (the current year).,YYYY,Calculated (formula – do not type),No,Cost normalization
+AC,Normalized Unit Cost,"Final Cost - Current Year Value × 1000 ÷ Capacity (MW) for Generation projects, otherwise ÷ Length (km), falling back to Capacity where no length is recorded.","Number, $M per MW or per km",Calculated (formula – do not type),No,Cost normalization
+AD,Normalized Unit Cost Basis,Unit of the Normalized Unit Cost.,"$M per MW, $M per km",Calculated (formula – do not type),No,Cost normalization
+AE,Currency,Currency of all cost fields in the row.,"CAD, USD, GBP, EUR, AUD, NZD",Entered (dropdown),No,Cost normalization
+AF,Schedule Slip (months),"Actual ISD month minus planned (FID ISD) month. Negative = early. Filled only when both months are known; blank = unknown, not zero.","Whole number, months",Entered,No,Performance measures
+AG,Human Reviewed,Yes when the database maintainer has checked the row against sources by hand; No when the row rests on the research pass alone.,"Yes, No",Entered (dropdown),No,Data quality and sources
+Derived on publish,Implementation Duration,"Actual ISD Year − FID Year, in years. Added to master.csv by publish_master_csv.py, not stored in the sheet.","Number, years",Calculated at publish,Yes,Performance measures
+Derived on publish,ISD Variance (Actual vs FID) in Years,Actual ISD Year − FID ISD Year. Positive = late.,"Number, years",Calculated at publish,Yes,Performance measures
+Derived on publish,Cost Variance (Actual vs FID) %,"(Final Cost − FID Cost) ÷ FID Cost, rounded to a whole %. Positive = overrun.",Percent,Calculated at publish,Yes,Performance measures
+Derived on publish,Prj_#_4_Display,"""Project "" + No.",Text,Calculated at publish,Yes,Project identification
